@@ -27,7 +27,7 @@ h2{font-size:16px;margin:0 0 8px}
 .l{color:var(--c);font-weight:600;font-size:14px;margin:1px 0 5px}
 .a{font-size:14px;margin:4px 0 0}
 .a small{display:block;font-size:13px;color:#566074}
-.oficina,.trabajando{--c:#1f3a68}.terreno{--c:#1d7a46}.teletrabajo{--c:#6b3fa0}.permiso{--c:#a34d00}.confirmar{--c:#667085}
+.oficina,.trabajando{--c:#1f3a68}.terreno{--c:#1d7a46}.teletrabaj{--c:#6b3fa0}.permiso{--c:#a34d00}.confirmar{--c:#667085}
 .fer{background:#dde2ea;border-radius:10px;padding:14px;margin:0}
 details{font-size:14px;background:#fff;border:1px solid #d5dbe4;border-radius:10px;padding:0 10px;margin-top:12px}
 summary{cursor:pointer;padding:11px 0;font-weight:600;color:#1f3a68}
@@ -49,7 +49,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=
 const hoy=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago"}).format(new Date());
 const f=(d,o)=>new Intl.DateTimeFormat("es-CL",{timeZone:"UTC",...o}).format(new Date(d+"T12:00Z"));
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const clase=l=>["trabajando","oficina","terreno","teletrabajo","permiso"].find(k=>l.toLowerCase().startsWith(k))||"confirmar";
+const clase=l=>["trabajando","oficina","terreno","teletrabaj","permiso"].find(k=>l.toLowerCase().startsWith(k))||"confirmar";
 let R=[],D=[],ini=0,dia="";
 const esFer=d=>R.some(r=>r.fecha===d&&/^feriado/i.test(r.lugar));
 function pintar(){
