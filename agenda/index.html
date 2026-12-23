@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#eef2f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Agenda equipo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="icon" href="icono-192.png">
 <title>Agenda del equipo, Convenio INDAP–GORE</title>
 <style>
 *{box-sizing:border-box}
@@ -81,7 +87,8 @@ const chica=location.hash==="#chica";
 if(chica){$("c").hidden=true;$("c").style.display="none";
   new ResizeObserver(()=>dia&&resizeTo(outerWidth-innerWidth+430,Math.min(screen.availHeight,outerHeight-innerHeight+document.querySelector("main").offsetHeight+32))).observe(document.querySelector("main"))}
 $("c").onclick=()=>open(location.pathname+"#chica","agenda","popup,width=430,height=460");
-// Al volver a la página otro día, se recarga y parte en el nuevo hoy
+// Al volver otro día, o tras 5 minutos fuera, se recarga con lo último y parte en hoy
+let oculta=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)oculta=Date.now();else if(oculta&&Date.now()-oculta>3e5)location.reload()});
 const revisar=()=>{if(!document.hidden&&new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago"}).format(new Date())!==hoy)location.reload()};
 document.addEventListener("visibilitychange",revisar);addEventListener("pageshow",revisar);setInterval(revisar,60000);
 let listo=false;
