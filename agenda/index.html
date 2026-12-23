@@ -9,7 +9,10 @@
 *{box-sizing:border-box}
 body{margin:0;padding:16px 12px;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1d2433;background:#eef2f7}
 main{max-width:520px;margin:0 auto}
-h1{font-size:18px;color:#1f3a68;margin:0 0 10px}
+h1{font-size:18px;color:#1f3a68;margin:0}
+.h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+#c{background:#fff;color:#1f3a68;font-size:14px;min-height:34px;padding:0 10px;border-radius:8px;box-shadow:inset 0 0 0 1px #d5dbe4}
+@media(max-width:600px),(pointer:coarse){#c{display:none}}
 button{font:inherit;border:0;cursor:pointer;color:inherit}
 button:focus-visible{outline:3px solid #7aa7e8;outline-offset:1px}
 .t{display:flex;gap:4px;margin-bottom:12px}
@@ -22,7 +25,7 @@ button:focus-visible{outline:3px solid #7aa7e8;outline-offset:1px}
 .t .nav:disabled{opacity:.3;cursor:default}
 h2{font-size:16px;margin:0 0 8px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.p{background:#fff;border:1px solid #d5dbe4;border-top:5px solid var(--c);border-radius:10px;padding:9px 10px;min-height:104px;min-width:0;overflow-wrap:anywhere}
+.p{background:#fff;border:1px solid #d5dbe4;border-top:5px solid var(--c);border-radius:10px;padding:9px 10px;min-width:0;overflow-wrap:anywhere}
 .p h3{font-size:16px;margin:0}
 .l{color:var(--c);font-weight:600;font-size:14px;margin:1px 0 5px}
 .a{font-size:14px;margin:4px 0 0}
@@ -36,7 +39,7 @@ details small{display:block;font-size:13px;color:#566074}
 </style>
 </head>
 <body><main>
-<h1>Agenda del equipo</h1>
+<div class="h"><h1>Agenda del equipo</h1><button id="c">Ventana chica</button></div>
 <div class="t" id="t"></div>
 <h2 id="d" aria-live="polite"></h2>
 <div id="v"></div>
@@ -73,6 +76,11 @@ function cargar(filas){
 }
 const fecha=c=>{const m=/^Date\((\d+),(\d+),(\d+)/.exec(c?.v||"");return m?m[1]+"-"+String(+m[2]+1).padStart(2,"0")+"-"+m[3].padStart(2,"0"):""};
 function respaldo(){fetch("agenda.json?"+Date.now()).then(r=>r.json()).then(cargar).catch(()=>$("d").textContent="No se pudo cargar la agenda. Recarga la página.")}
+// Ventana chica: solo una ventana abierta por la página puede cambiar de tamaño
+const chica=location.hash==="#chica";
+if(chica){$("c").hidden=true;$("c").style.display="none";
+  new ResizeObserver(()=>dia&&resizeTo(outerWidth-innerWidth+430,Math.min(screen.availHeight,outerHeight-innerHeight+document.querySelector("main").offsetHeight+32))).observe(document.querySelector("main"))}
+$("c").onclick=()=>open(location.pathname+"#chica","agenda","popup,width=430,height=460");
 let listo=false;
 window.recibir=j=>{if(listo)return;listo=true;
   if(j.status==="error"||!j.table)return respaldo();
